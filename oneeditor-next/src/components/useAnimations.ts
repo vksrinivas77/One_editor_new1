@@ -62,7 +62,11 @@ export function useMarquee() {
     @keyframes floatOrb { from { transform: translateY(0px); } to { transform: translateY(-30px); } }
     @keyframes pulse { 0%,100%{opacity:0.6}50%{opacity:1} }`;
     document.head.appendChild(style);
-    return () => document.head.removeChild(style);
+    return () => {
+      if (document.head.contains(style)) {
+        document.head.removeChild(style);
+      }
+    };
   }, []);
 }
 
