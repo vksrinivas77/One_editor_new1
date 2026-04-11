@@ -1,19 +1,90 @@
 "use client";
-import { useReveal, useCounter, useMarquee, usePageProgress, useHeroAnimation, useScrollScale, useStaggerAnimation } from "../components/useAnimations";
+
+import {
+  useCounter,
+  useHeroAnimation,
+  useMarquee,
+  useMouseGlow,
+  usePageProgress,
+  useParallax,
+  useReveal,
+  useScrollScale,
+  useStaggerAnimation,
+  useTextReveal,
+} from "../components/useAnimations";
+import { Sparkles } from "../components/Sparkles";
 
 const stats = [
-  { count: 5, suffix: "M+", label: "Views Generated" },
-  { count: 13, suffix: "K", label: "Followers Grown (Single Client)" },
-  { count: 3, suffix: "x", label: "Avg. Enquiry Increase" },
-  { count: 590, suffix: "K+", label: "Instagram Followers Managed" },
+  { count: 5, suffix: "M+", label: "Views generated across campaigns" },
+  { count: 13, suffix: "K", label: "Followers gained for one restaurant brand" },
+  { count: 3, suffix: "x", label: "Average enquiry lift in 90 days" },
+  { count: 590, suffix: "K+", label: "Followers managed across active accounts" },
+];
+
+const services = [
+  {
+    title: "Cinematic short-form",
+    description:
+      "Reels, shorts, hooks, pacing, subtitles, and cuts built to stop the scroll in the first two seconds.",
+    accent: "Velocity edit",
+  },
+  {
+    title: "Search visibility systems",
+    description:
+      "Local SEO, on-page structure, Google Business Profile tuning, and pages that help customers find you first.",
+    accent: "Search lift",
+  },
+  {
+    title: "Web experiences with intent",
+    description:
+      "Fast websites with message clarity, story-led sections, and conversion paths that actually guide decisions.",
+    accent: "Signal site",
+  },
+];
+
+const principles = [
+  {
+    index: "01",
+    title: "Reveal, don't dump",
+    text: "We choreograph message, motion, and hierarchy so the story unfolds in sequence instead of shouting all at once.",
+  },
+  {
+    index: "02",
+    title: "Motion with purpose",
+    text: "Every animation carries information: what matters, what changed, where to look next, and when to take action.",
+  },
+  {
+    index: "03",
+    title: "Brand before template",
+    text: "We build atmospheres, not generic pages. Tone, rhythm, contrast, and interaction all reinforce your identity.",
+  },
 ];
 
 const testimonials = [
-  { text: "Our Instagram went from 900 followers to 13,000 in five months. Weekend bookings are sold out every week now.", name: "Ramesh N.", role: "The Masala Table", initial: "R" },
-  { text: "My property enquiries tripled in 90 days. My listings actually rank on Google now. Best investment I made.", name: "Priya R.", role: "Real Estate Agent", initial: "P" },
+  {
+    quote:
+      "Our Instagram moved from nearly invisible to consistently booked out. The content suddenly felt premium and unmistakably ours.",
+    name: "Ramesh N.",
+    role: "The Masala Table",
+  },
+  {
+    quote:
+      "Enquiries started sounding different. People came in already trusting the brand because the site and social presence finally matched our quality.",
+    name: "Priya R.",
+    role: "Real Estate Consultant",
+  },
 ];
 
-const tickerItems = ["Video Editing", "SEO Optimization", "Website Creation", "Social Media Management", "Google Business Profile", "Content Strategy", "Reels & Shorts", "Brand Growth"];
+const tickerItems = [
+  "Editorial motion design",
+  "Text reveals",
+  "Launch films",
+  "SEO systems",
+  "Web storytelling",
+  "Luxury hospitality visuals",
+  "Restaurant growth loops",
+  "Creator brand worlds",
+];
 
 export default function Home() {
   useReveal();
@@ -23,104 +94,219 @@ export default function Home() {
   useHeroAnimation();
   useScrollScale();
   useStaggerAnimation();
+  useTextReveal();
+  useMouseGlow();
+  useParallax();
 
   return (
     <>
       <div className="page-progress" />
 
-      {/* Hero */}
-      <section id="home" style={{ minHeight: "100vh", display: "flex", alignItems: "center", position: "relative", overflow: "hidden", paddingTop: 100 }}>
-        {/* 4K HD Background Image */}
-        <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-          <img 
-            src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1920&h=1080&fit=crop" 
-            alt="hero background"
-            style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.2 }}
+      <section className="home-hero" id="home">
+        <div className="hero-noise" />
+        <div className="hero-orb hero-orb-left" data-parallax="0.18" />
+        <div className="hero-orb hero-orb-right" data-parallax="0.12" />
+        <div className="hero-grid-lines" />
+        <div className="hero-particles" aria-hidden="true">
+          <Sparkles
+            density={1400}
+            color="#f7f2e8"
+            size={1.2}
+            minSize={0.35}
+            speed={0.7}
+            opacity={0.85}
           />
-          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 60% at 60% 40%, rgba(240,165,0,0.08) 0%, rgba(8,8,8,0.95) 100%)" }} />
         </div>
 
-        <div className="container" style={{ position: "relative", zIndex: 1 }}>
-          <div style={{ maxWidth: 900 }}>
-            <div className="hero-animate" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(240,165,0,0.1)", border: "1px solid rgba(240,165,0,0.3)", color: "var(--gold)", padding: "8px 18px", borderRadius: 100, fontSize: "0.75rem", fontFamily: "var(--font-mono)", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: 32 }}>
-              <span style={{ fontSize: "0.5rem" }}>●</span>
-              Growth-Focused Content Agency · Bengaluru
+        <div className="container hero-shell">
+          <div className="hero-copy">
+            <div className="eyebrow-pill hero-animate">
+              <span className="eyebrow-dot" />
+              Bengaluru growth studio
             </div>
 
-            <h1 className="hero-animate" style={{ marginBottom: 28 }}>
-              Your Business Deserves To Be <span style={{ color: "var(--gold)" }}>Found. Followed. Chosen.</span>
+            <h1 className="hero-title hero-animate">
+              <span data-text-reveal>We turn quiet brands into impossible-to-ignore stories.</span>
             </h1>
 
-            <p className="hero-animate" style={{ fontSize: "1.1rem", color: "var(--muted)", maxWidth: 540, marginBottom: 48, lineHeight: 1.8 }}>
-              You've built something worth showing the world. OneEditor helps businesses, YouTubers, real estate professionals, hotels, and restaurants stop being invisible online.
+            <p className="hero-description hero-animate">
+              OneEditor builds cinematic content systems, search-ready websites,
+              and motion-led brand experiences for restaurants, hotels, real
+              estate teams, creators, and ambitious local businesses.
             </p>
 
-            <div className="hero-animate" style={{ display: "flex", gap: 20, alignItems: "center", flexWrap: "wrap" }}>
-              <a href="#contact" className="btn btn-primary">Get Your Free Growth Audit →</a>
-              <a href="/services" className="btn btn-outline">See Our Work</a>
+            <div className="hero-actions hero-animate">
+              <a href="#contact" className="btn btn-primary">
+                Start the brand glow-up
+              </a>
+              <a href="/services" className="btn btn-outline">
+                Explore services
+              </a>
             </div>
 
-            <div className="hero-animate" style={{ display: "flex", alignItems: "center", gap: 12, color: "var(--muted)", fontSize: "0.75rem", letterSpacing: "0.15em", textTransform: "uppercase", fontFamily: "var(--font-mono)", marginTop: 80 }}>
-              <span style={{ width: 1, height: 50, background: "linear-gradient(to bottom, transparent, var(--muted))", display: "block" }} />
-              Scroll to explore
+            <div className="hero-proof hero-animate">
+              <div>
+                <strong>Strategy + motion + growth</strong>
+                <span>Built as one continuous experience.</span>
+              </div>
+              <div>
+                <strong>Not another agency template</strong>
+                <span>Sharper visuals, cleaner message, better recall.</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-stage">
+            <div className="hero-stage-card stage-primary scroll-scale">
+              <div className="stage-card-topline">Live campaign pulse</div>
+              <div className="stage-main-metric">
+                <span>247%</span>
+                <p>Average engagement lift after redesign and content reset</p>
+              </div>
+              <div className="stage-bars">
+                <span className="bar bar-one" />
+                <span className="bar bar-two" />
+                <span className="bar bar-three" />
+              </div>
+            </div>
+
+            <div className="hero-stage-card stage-floating stage-copy" data-parallax="0.1">
+              <span>Text reveal sequence</span>
+              <p>Hook. Pause. Proof. Desire. Action.</p>
+            </div>
+
+            <div className="hero-stage-card stage-floating stage-proof" data-parallax="0.14">
+              <span>Brand atmosphere</span>
+              <p>Editorial layouts, layered light, tactile depth, and bold pacing.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Ticker */}
-      <div style={{ overflow: "hidden", background: "var(--dark)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", padding: "18px 0" }}>
-        <div className="marquee-track" data-speed="40" style={{ display: "flex", gap: 60, whiteSpace: "nowrap", width: "max-content" }}>
-          {tickerItems.map((item, i) => (
-            <span key={i} style={{ fontFamily: "var(--font-display)", fontSize: "1rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--muted)", display: "flex", alignItems: "center", gap: 16 }}>
-              <span style={{ color: "var(--gold)", fontSize: "0.5rem" }}>●</span> {item}
+      <section className="ticker-band">
+        <div className="marquee-track" data-speed="36">
+          {tickerItems.map((item, index) => (
+            <span key={`${item}-${index}`} className="ticker-item">
+              <span className="ticker-star" />
+              {item}
             </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Stats */}
-      <section style={{ background: "var(--dark)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", padding: 0 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)" }}>
-          {stats.map((s, i) => (
-            <div key={i} className={`reveal reveal-delay-${i} scroll-scale`} style={{ padding: "60px 40px", borderRight: i < 3 ? "1px solid var(--border)" : "none", textAlign: "center" }}>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.5rem,5vw,4.5rem)", color: "var(--gold)", lineHeight: 1 }} data-count={s.count} data-suffix={s.suffix}>0</div>
-              <div style={{ fontSize: "0.8rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--muted)", marginTop: 6 }}>{s.label}</div>
-            </div>
           ))}
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section style={{ background: "var(--dark)", borderTop: "1px solid var(--border)", position: "relative", overflow: "hidden" }}>
-        <div className="container" style={{ position: "relative", zIndex: 1 }}>
-          <div className="section-label reveal">Client Results</div>
-          <h2 className="reveal">Real Businesses. Real Growth.</h2>
-          <div data-stagger style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 30, marginTop: 60 }}>
-            {testimonials.map((t, i) => (
-              <div key={i} data-stagger-item className={`card reveal reveal-delay-${i + 1}`} style={{ position: "relative" }}>
-                <div style={{ fontFamily: "var(--font-display)", fontSize: "6rem", color: "rgba(240,165,0,0.1)", position: "absolute", top: 10, left: 30, lineHeight: 1 }}>"</div>
-                <p style={{ fontSize: "1rem", color: "var(--white)", lineHeight: 1.8, marginBottom: 28, position: "relative", zIndex: 1 }}>{t.text}</p>
-                <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                  <div style={{ width: 44, height: 44, borderRadius: "50%", background: "linear-gradient(135deg,var(--gold),#c97f00)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-display)", fontSize: "1.1rem", color: "var(--black)", flexShrink: 0, animation: "scaleIn 0.6s ease-out" }}>{t.initial}</div>
-                  <div>
-                    <div style={{ fontWeight: 500, fontSize: "0.9rem" }}>{t.name}</div>
-                    <div style={{ color: "var(--muted)", fontSize: "0.8rem" }}>{t.role}</div>
-                  </div>
-                </div>
-              </div>
+      <section className="services-showcase">
+        <div className="container">
+          <div className="section-heading-wrap reveal">
+            <div className="section-label">Signature experiences</div>
+            <h2>Motion-heavy storytelling that still converts.</h2>
+            <p className="section-intro">
+              The work is designed to feel cinematic and premium, but every
+              flourish still serves clarity, trust, and action.
+            </p>
+          </div>
+
+          <div className="services-grid" data-stagger>
+            {services.map((service) => (
+              <article
+                key={service.title}
+                className="feature-panel reveal"
+                data-stagger-item
+                data-mouse-glow
+              >
+                <span className="feature-accent">{service.accent}</span>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section id="contact" style={{ position: "relative", overflow: "hidden" }}>
-        <div className="container" style={{ position: "relative", zIndex: 1 }}>
-          <div className="card reveal scroll-scale" style={{ textAlign: "center", padding: "80px 40px", background: "linear-gradient(135deg,#161616,#1a1500)" }}>
-            <h2 style={{ marginBottom: 20 }}>Ready to Stop Being Invisible?</h2>
-            <p style={{ color: "var(--muted)", maxWidth: 480, margin: "0 auto 40px", lineHeight: 1.8 }}>Book a free growth audit. No commitment. We'll show you exactly where your business is leaking online visibility.</p>
-            <a href="mailto:hello@oneeditor.in" className="btn btn-primary" style={{ margin: "0 auto" }}>Book Your Free Audit →</a>
+      <section className="stats-strip">
+        <div className="stats-grid">
+          {stats.map((stat, index) => (
+            <div key={stat.label} className={`stat-cell reveal reveal-delay-${index}`}>
+              <div
+                className="stat-value"
+                data-count={stat.count}
+                data-suffix={stat.suffix}
+              >
+                0
+              </div>
+              <div className="stat-label">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="principles-section">
+        <div className="container principles-layout">
+          <div className="principles-copy reveal">
+            <div className="section-label">How it feels</div>
+            <h2>
+              Designed like a launch film.
+              <br />
+              Built like a growth system.
+            </h2>
+            <p className="section-intro">
+              We mix editorial typography, deliberate pacing, layered motion,
+              and structural clarity so visitors feel momentum from the first
+              frame to the final call to action.
+            </p>
+          </div>
+
+          <div className="principles-stack" data-stagger>
+            {principles.map((item) => (
+              <article
+                key={item.index}
+                className="principle-card reveal scroll-scale"
+                data-stagger-item
+              >
+                <div className="principle-index">{item.index}</div>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="testimonials-section">
+        <div className="container">
+          <div className="section-heading-wrap reveal">
+            <div className="section-label">Client signal</div>
+            <h2>When the presentation gets sharper, the market responds.</h2>
+          </div>
+
+          <div className="testimonial-grid" data-stagger>
+            {testimonials.map((item) => (
+              <article key={item.name} className="testimonial-card reveal" data-stagger-item>
+                <div className="quote-mark">"</div>
+                <p>{item.quote}</p>
+                <div className="testimonial-meta">
+                  <strong>{item.name}</strong>
+                  <span>{item.role}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="cta-section" id="contact">
+        <div className="container">
+          <div className="cta-panel reveal scroll-scale">
+            <div className="section-label">Ready to launch</div>
+            <h2 data-text-reveal>Let's build something people remember instantly.</h2>
+            <p>
+              If your brand already does great work, the next move is making it
+              feel unforgettable online.
+            </p>
+            <a href="mailto:hello@oneeditor.in" className="btn btn-primary">
+              Book your free growth audit
+            </a>
           </div>
         </div>
       </section>

@@ -1,14 +1,15 @@
 "use client";
 import { useReveal, useScrollScale, useStaggerAnimation } from "../../components/useAnimations";
+import { AnimatedTabs } from "../../components/AnimatedTabs";
 import type { Metadata } from "next";
 
 const services = [
-  { icon: "🎬", title: "Video Editing", desc: "We've generated over 5 million views for brands through sharp, strategic video editing. Hooks, pacing, captions, and sound design — we know what stops the scroll.", features: ["Reels & YouTube Shorts (up to 60 sec)", "Long-form full edit + SFX", "Colour grading & captions", "Hook-optimised structure", "Sound design & music sync"] },
-  { icon: "🔍", title: "SEO", desc: "Local SEO, on-page optimization, and Google Business Profile management built for long-term visibility. Get found when your customers search.", features: ["Local SEO & Google Maps ranking", "On-page optimization", "Google Business Profile management", "Technical SEO audit", "Blog & content strategy"] },
-  { icon: "💻", title: "Website Creation", desc: "Fast, mobile-first, conversion-focused websites built from the ground up by our senior developer Srinivas. Websites that work while you sleep.", features: ["Custom 5-page website build", "Mobile-first responsive design", "SEO-ready structure", "Fast loading & optimized", "Contact forms & integrations"] },
-  { icon: "📱", title: "Social Media Management", desc: "Consistent, strategic social media content that builds audiences and drives enquiries. We manage Instagram pages with 50K to 250K followers.", features: ["Monthly content calendar", "Post design & copywriting", "Instagram & Facebook management", "Hashtag & growth strategy", "Performance reporting"] },
-  { icon: "📊", title: "Content Strategy", desc: "Deep analysis and growth strategy for your brand. We study your market, competitors, and audience to build a plan that compounds over time.", features: ["Competitor analysis", "Content gap identification", "Platform strategy", "Growth roadmap", "Monthly strategy review"] },
-  { icon: "⭐", title: "Growth Audit", desc: "A free deep-dive into your online presence. We identify exactly where you're losing visibility, leads, and conversions.", features: ["Website performance check", "SEO gap analysis", "Social media audit", "Competitor benchmarking", "Action plan report"] },
+  { id: "video", icon: "🎬", label: "Video Editing", title: "Video Editing", desc: "We've generated over 5 million views for brands through sharp, strategic video editing. Hooks, pacing, captions, and sound design — we know what stops the scroll.", features: ["Reels & YouTube Shorts (up to 60 sec)", "Long-form full edit + SFX", "Colour grading & captions", "Hook-optimised structure", "Sound design & music sync"] },
+  { id: "seo", icon: "🔍", label: "SEO", title: "SEO", desc: "Local SEO, on-page optimization, and Google Business Profile management built for long-term visibility. Get found when your customers search.", features: ["Local SEO & Google Maps ranking", "On-page optimization", "Google Business Profile management", "Technical SEO audit", "Blog & content strategy"] },
+  { id: "website", icon: "💻", label: "Website Creation", title: "Website Creation", desc: "Fast, mobile-first, conversion-focused websites built from the ground up by our senior developer Srinivas. Websites that work while you sleep.", features: ["Custom 5-page website build", "Mobile-first responsive design", "SEO-ready structure", "Fast loading & optimized", "Contact forms & integrations"] },
+  { id: "social", icon: "📱", label: "Social Media", title: "Social Media Management", desc: "Consistent, strategic social media content that builds audiences and drives enquiries. We manage Instagram pages with 50K to 250K followers.", features: ["Monthly content calendar", "Post design & copywriting", "Instagram & Facebook management", "Hashtag & growth strategy", "Performance reporting"] },
+  { id: "strategy", icon: "📊", label: "Strategy", title: "Content Strategy", desc: "Deep analysis and growth strategy for your brand. We study your market, competitors, and audience to build a plan that compounds over time.", features: ["Competitor analysis", "Content gap identification", "Platform strategy", "Growth roadmap", "Monthly strategy review"] },
+  { id: "audit", icon: "⭐", label: "Growth Audit", title: "Growth Audit", desc: "A free deep-dive into your online presence. We identify exactly where you're losing visibility, leads, and conversions.", features: ["Website performance check", "SEO gap analysis", "Social media audit", "Competitor benchmarking", "Action plan report"] },
 ];
 
 const steps = [
@@ -17,11 +18,6 @@ const steps = [
   { num: "03", title: "Execute", desc: "Our team delivers consistently — videos, posts, SEO, and web updates on schedule." },
   { num: "04", title: "Grow", desc: "We review results monthly and double down on what's driving your growth." },
 ];
-
-const cardStyle: React.CSSProperties = {
-  background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius)",
-  padding: "48px 36px", transition: "all var(--transition)", position: "relative", overflow: "hidden",
-};
 
 export default function ServicesPage() {
   useReveal();
@@ -38,27 +34,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section style={{ position: "relative", overflow: "hidden" }}>
+      <section style={{ position: "relative", overflow: "hidden", padding: "80px 0" }}>
         <div className="container" style={{ position: "relative", zIndex: 1 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }} data-stagger>
-            {services.map((s, i) => (
-              <div key={i} data-stagger-item className={`reveal reveal-delay-${i % 3} scroll-scale`}
-                style={{...cardStyle, animation: `fadeInUp 0.8s ease-out ${0.2 + (i % 3) * 0.15}s backwards`}}
-                onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.transform = "translateY(-12px)"; el.style.borderColor = "rgba(240,165,0,0.4)"; el.style.boxShadow = "0 20px 60px rgba(240,165,0,0.1)"; }}
-                onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.transform = ""; el.style.borderColor = "var(--border)"; el.style.boxShadow = ""; }}>
-                <span style={{ fontSize: "2.5rem", marginBottom: 28, display: "block", animation: "scaleIn 0.6s ease-out" }}>{s.icon}</span>
-                <h3 style={{ marginBottom: 16 }}>{s.title}</h3>
-                <p style={{ color: "var(--muted)", fontSize: "0.95rem", lineHeight: 1.8, marginBottom: 28 }}>{s.desc}</p>
-                <ul style={{ marginTop: 20 }}>
-                  {s.features.map((f, j) => (
-                    <li key={j} style={{ color: "var(--muted)", fontSize: "0.85rem", padding: "8px 0", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", gap: 10, animation: `slideInLeft 0.6s ease-out ${0.3 + j * 0.08}s backwards` }}>
-                      <span style={{ color: "var(--gold)", flexShrink: 0 }}>→</span>{f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <AnimatedTabs tabs={services} />
         </div>
       </section>
 

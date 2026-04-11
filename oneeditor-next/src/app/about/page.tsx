@@ -26,10 +26,10 @@ const clients = [
 ];
 
 const igPages = [
-  { name: "Business Madona", followers: "50K+" },
-  { name: "Aerialkannadiga", followers: "200K+" },
-  { name: "Vision Express", followers: "250K+" },
-  { name: "Kannadafoodie", followers: "90K+" },
+  { name: "Business Madona", followers: "50K+", niche: "Business insights", accent: "Editorial growth" },
+  { name: "Aerialkannadiga", followers: "200K+", niche: "Travel creator", accent: "Visual storytelling" },
+  { name: "Vision Express", followers: "250K+", niche: "Retail brand", accent: "Campaign content" },
+  { name: "Kannadafoodie", followers: "90K+", niche: "Food community", accent: "Local reach" },
 ];
 
 export default function AboutPage() {
@@ -106,13 +106,52 @@ export default function AboutPage() {
           <h2 className="reveal">Instagram Pages We Manage</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 24, marginTop: 60 }} data-stagger>
             {igPages.map((page, i) => (
-              <div key={i} data-stagger-item className={`card reveal reveal-delay-${i % 2} scroll-scale`} style={{ animation: `fadeInUp 0.8s ease-out ${0.2 + (i % 2) * 0.15}s backwards` }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div
+                key={i}
+                data-stagger-item
+                className={`reveal reveal-delay-${i % 2} scroll-scale`}
+                style={{
+                  animation: `fadeInUp 0.8s ease-out ${0.2 + (i % 2) * 0.15}s backwards`,
+                  position: "relative",
+                  overflow: "hidden",
+                  borderRadius: 26,
+                  padding: 28,
+                  border: "1px solid rgba(255,255,255,0.09)",
+                  background:
+                    "radial-gradient(circle at top right, rgba(255, 138, 91, 0.18), transparent 28%), radial-gradient(circle at bottom left, rgba(144, 246, 255, 0.12), transparent 30%), linear-gradient(180deg, rgba(255,255,255,0.06), rgba(19,21,33,0.96))",
+                  boxShadow: "0 18px 44px rgba(0,0,0,0.22)",
+                }}
+              >
+                <div style={{ position: "absolute", top: -30, right: -10, width: 120, height: 120, borderRadius: "50%", background: "radial-gradient(circle, rgba(255, 209, 102, 0.16), transparent 70%)", filter: "blur(8px)" }} />
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 18, position: "relative", zIndex: 1 }}>
                   <div>
-                    <h3 style={{ marginBottom: 4 }}>{page.name}</h3>
-                    <p style={{ color: "var(--muted)" }}>Instagram Account</p>
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+                      <div style={{ width: 50, height: 50, borderRadius: 16, background: "linear-gradient(135deg, #ffd166, #ff8a5b 45%, #90f6ff)", display: "flex", alignItems: "center", justifyContent: "center", color: "#111", fontWeight: 700, boxShadow: "0 10px 30px rgba(255,138,91,0.2)" }}>
+                        IG
+                      </div>
+                      <div>
+                        <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--gold-light)" }}>
+                          {page.accent}
+                        </div>
+                        <p style={{ color: "var(--muted)", marginTop: 4 }}>{page.niche}</p>
+                      </div>
+                    </div>
+                    <h3 style={{ marginBottom: 6 }}>{page.name}</h3>
+                    <p style={{ color: "var(--muted)" }}>Managed Instagram account with motion-led content and audience growth.</p>
                   </div>
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: "2rem", color: "var(--gold)" }}>{page.followers}</div>
+                  <div style={{ textAlign: "right" }}>
+                    <div style={{ fontFamily: "var(--font-display)", fontSize: "2.6rem", color: "var(--gold-light)", lineHeight: 0.95 }}>{page.followers}</div>
+                    <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginTop: 8 }}>
+                      followers
+                    </div>
+                  </div>
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 10, marginTop: 24, position: "relative", zIndex: 1 }}>
+                  {["Reels", "Stories", "Brand voice"].map((tag) => (
+                    <div key={tag} style={{ padding: "10px 12px", borderRadius: 999, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.04)", textAlign: "center", fontSize: "0.78rem", color: "var(--white)" }}>
+                      {tag}
+                    </div>
+                  ))}
                 </div>
               </div>
             ))}

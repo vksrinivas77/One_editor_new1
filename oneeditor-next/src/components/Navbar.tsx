@@ -1,203 +1,202 @@
 "use client";
-import { useState, useEffect } from "react";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+
+const links = [
+  ["Home", "/"],
+  ["Services", "/services"],
+  ["Blog", "/blog"],
+  ["About", "/about"],
+  ["Pricing", "/pricing"],
+] as const;
+
+const mobileLinks = [...links, ["Contact", "/#contact"]] as const;
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <>
       <nav
         style={{
           position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 1000,
-          padding: scrolled ? "18px 40px" : "28px 40px",
+          top: 18,
+          left: "50%",
+          transform: "translateX(-50%)",
+          width: "min(1180px, calc(100% - 28px))",
+          zIndex: 1100,
+          padding: scrolled ? "10px 16px" : "12px 18px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          background: scrolled ? "rgba(8,8,8,0.94)" : "transparent",
-          backdropFilter: scrolled ? "blur(20px)" : "none",
-          borderBottom: scrolled ? "1px solid #242424" : "none",
-          transition: "all 0.35s cubic-bezier(0.4,0,0.2,1)",
+          borderRadius: 999,
+          border: scrolled ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(255,255,255,0.04)",
+          background: scrolled ? "rgba(10, 11, 18, 0.32)" : "rgba(10, 11, 18, 0.08)",
+          backdropFilter: "blur(10px)",
+          boxShadow: scrolled ? "0 10px 30px rgba(0,0,0,0.14)" : "none",
+          transition: "all 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
           animation: "fadeInDown 0.8s ease-out",
         }}
       >
         <Link
           href="/"
           style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 10,
             fontFamily: "var(--font-display)",
-            fontSize: "1.8rem",
-            letterSpacing: "0.05em",
-            animation: "slideInLeft 0.6s ease-out",
-            display: "inline-block",
+            fontSize: "1.65rem",
+            letterSpacing: "0.06em",
           }}
         >
-          One<span style={{ color: "var(--gold)" }}>Editor</span>
+          <span
+            style={{
+              width: 10,
+              height: 10,
+              borderRadius: "50%",
+              background: "linear-gradient(135deg, var(--gold-light), var(--rose))",
+              boxShadow: "0 0 14px rgba(255, 209, 102, 0.42)",
+            }}
+          />
+          One<span style={{ color: "var(--gold-light)" }}>Editor</span>
         </Link>
 
-        {/* Desktop links */}
         <ul
-          style={{ display: "flex", gap: 40, alignItems: "center", listStyle: "none" }}
           className="nav-links-desktop"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
+          }}
         >
-          {[
-            ["Home", "/"],
-            ["Services", "/services"],
-            ["About", "/about"],
-            ["Pricing", "/pricing"],
-          ].map(([label, href], i) => (
-            <li
-              key={href}
-              style={{
-                animation: `slideInDown 0.6s ease-out ${0.1 + i * 0.08}s backwards`,
-              }}
-            >
-              <Link
-                href={href}
-                style={{
-                  fontSize: "0.8rem",
-                  fontWeight: 500,
-                  letterSpacing: "0.12em",
-                  textTransform: "uppercase",
-                  color: "var(--muted)",
-                  transition: "all 0.3s",
-                  position: "relative",
-                  display: "inline-block",
-                  paddingBottom: 6,
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.color = "var(--gold)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.color = "var(--muted)";
-                }}
-              >
-                {label}
-              </Link>
-            </li>
-          ))}
-          <li
-            style={{
-              animation: "slideInDown 0.6s ease-out 0.42s backwards",
-            }}
-          >
-            <Link
-              href="/#contact"
-              style={{
-                background: "var(--gold)",
-                color: "var(--black)",
-                padding: "10px 24px",
-                borderRadius: 4,
-                fontSize: "0.8rem",
-                fontWeight: 600,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                transition: "all 0.3s",
-                cursor: "pointer",
-                display: "inline-block",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.transform =
-                  "translateY(-2px)";
-                (e.currentTarget as HTMLElement).style.boxShadow =
-                  "0 10px 30px rgba(240,165,0,0.3)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.transform = "";
-                (e.currentTarget as HTMLElement).style.boxShadow = "";
-              }}
-            >
-              Get Audit →
+          {links.map(([label, href]) => {
+            const active = isActive(href);
+
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    minHeight: 40,
+                    padding: "0 16px",
+                    borderRadius: 999,
+                    color: active ? "var(--white)" : "var(--muted)",
+                    fontSize: "0.8rem",
+                    fontWeight: 500,
+                    letterSpacing: "0.16em",
+                    textTransform: "uppercase",
+                    background: active ? "rgba(255,255,255,0.08)" : "transparent",
+                    boxShadow: active ? "inset 0 0 0 1px rgba(255,255,255,0.08), 0 0 22px rgba(255, 209, 102, 0.12)" : "none",
+                    textShadow: active ? "0 0 14px rgba(255,255,255,0.22)" : "none",
+                  }}
+                >
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
+          <li>
+            <Link href="/#contact" className="btn btn-primary" style={{ minHeight: 42, padding: "10px 18px" }}>
+              Get audit
             </Link>
           </li>
         </ul>
 
-        {/* Hamburger */}
         <button
-          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((value) => !value)}
+          className="hamburger-btn"
           style={{
             display: "none",
-            flexDirection: "column",
-            gap: 6,
-            background: "none",
-            border: "none",
+            width: 46,
+            height: 46,
+            borderRadius: "50%",
+            border: "1px solid rgba(255,255,255,0.08)",
+            background: "rgba(255,255,255,0.03)",
+            alignItems: "center",
+            justifyContent: "center",
             cursor: "pointer",
-            padding: 4,
           }}
-          className="hamburger-btn"
         >
-          {[0, 1, 2].map((i) => (
-            <span
-              key={i}
-              style={{
-                width: 26,
-                height: 2,
-                background: "var(--white)",
-                display: "block",
-                transition: "all 0.35s",
-                transform: menuOpen
-                  ? i === 0
-                    ? "translateY(8px) rotate(45deg)"
-                    : i === 2
-                      ? "translateY(-8px) rotate(-45deg)"
-                      : "none"
-                  : "none",
-                opacity: menuOpen && i === 1 ? 0 : 1,
-              }}
-            />
-          ))}
+          <span style={{ display: "grid", gap: 5 }}>
+            {[0, 1, 2].map((index) => (
+              <span
+                key={index}
+                style={{
+                  width: 18,
+                  height: 2,
+                  background: "var(--white)",
+                  borderRadius: 999,
+                  transition: "transform 0.25s ease, opacity 0.25s ease",
+                  transform:
+                    menuOpen && index === 0
+                      ? "translateY(7px) rotate(45deg)"
+                      : menuOpen && index === 2
+                        ? "translateY(-7px) rotate(-45deg)"
+                        : "none",
+                  opacity: menuOpen && index === 1 ? 0 : 1,
+                }}
+              />
+            ))}
+          </span>
         </button>
       </nav>
 
-      {/* Mobile menu */}
       {menuOpen && (
         <div
           style={{
             position: "fixed",
             inset: 0,
-            background: "var(--black)",
-            zIndex: 999,
+            zIndex: 1090,
+            background:
+              "radial-gradient(circle at top left, rgba(255, 138, 91, 0.12), transparent 24%), linear-gradient(180deg, rgba(9,9,13,0.9), rgba(8,8,12,0.96))",
+            backdropFilter: "blur(18px)",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            gap: 40,
-            animation: "fadeIn 0.3s ease-out",
+            gap: 24,
+            animation: "fadeIn 0.28s ease-out",
           }}
         >
-          {[
-            ["Home", "/"],
-            ["Services", "/services"],
-            ["About", "/about"],
-            ["Pricing", "/pricing"],
-            ["Get Audit", "/#contact"],
-          ].map(([label, href], i) => (
+          {mobileLinks.map(([label, href], index) => (
             <Link
-              key={href}
+              key={`${label}-${href}`}
               href={href}
               onClick={() => setMenuOpen(false)}
               style={{
                 fontFamily: "var(--font-display)",
-                fontSize: "3rem",
-                color: "var(--muted)",
-                transition: "all 0.3s",
-                animation: `fadeInUp 0.6s ease-out ${0.1 + i * 0.1}s backwards`,
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.color = "var(--gold)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.color = "var(--muted)";
+                fontSize: "clamp(2.4rem, 9vw, 4.6rem)",
+                letterSpacing: "0.08em",
+                color: isActive(href) ? "var(--gold-light)" : "var(--white)",
+                textShadow: isActive(href) ? "0 0 24px rgba(255, 209, 102, 0.18)" : "none",
+                animation: `fadeInUp 0.5s ease-out ${index * 0.08}s backwards`,
               }}
             >
               {label}
@@ -207,9 +206,18 @@ export default function Navbar() {
       )}
 
       <style>{`
-        @media (max-width: 768px) {
-          .nav-links-desktop { display: none !important; }
-          .hamburger-btn { display: flex !important; }
+        .nav-links-desktop a:hover {
+          color: var(--white);
+        }
+
+        @media (max-width: 900px) {
+          .nav-links-desktop {
+            display: none !important;
+          }
+
+          .hamburger-btn {
+            display: inline-flex !important;
+          }
         }
       `}</style>
     </>
