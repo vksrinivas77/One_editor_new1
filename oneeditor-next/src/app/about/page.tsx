@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useReveal } from "../../components/useAnimations";
 
 const team = [
@@ -17,12 +18,15 @@ const team = [
 ];
 
 const clients = [
-  { name: "Adani Groups", type: "Conglomerate" },
-  { name: "Radio Mirchi", type: "Media & Entertainment" },
-  { name: "Colavita", type: "Food & FMCG" },
-  { name: "Spacetime", type: "Technology" },
-  { name: "BDA", type: "Bengaluru Development Authority" },
-  { name: "Zydus", type: "Pharmaceuticals" },
+  { name: "Adani", path: "Adani.jpeg" },
+  { name: "Colavita", path: "Colavita.png" },
+  { name: "Iruve", path: "iruve.png" },
+  { name: "M&S", path: "M&s.png" },
+  { name: "Ospreay", path: "Ospreay.jpeg" },
+  { name: "Radio Michi", path: "radio_michi.jpeg" },
+  { name: "Space Time", path: "Space_time.png" },
+  { name: "Zydus", path: "zydus.png" },
+  { name: "Kama Ayvur Veda", path: "kama_ayvur_veda.jpg" },
 ];
 
 const igPages = [
@@ -81,20 +85,123 @@ export default function AboutPage() {
       </section>
 
       {/* Clients */}
-      <section style={{ background: "var(--dark)", borderTop: "1px solid var(--border)", position: "relative", overflow: "hidden" }}>
-        <div className="container" style={{ position: "relative", zIndex: 1 }}>
-          <div className="section-label reveal">Our Clients</div>
-          <h2 className="reveal">Brands We've Worked With</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20, marginTop: 60 }} data-stagger>
-            {clients.map((c, i) => (
-              <div key={i} data-stagger-item className={`reveal reveal-delay-${i % 3} scroll-scale`}
-                style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius)", padding: "28px 24px", textAlign: "center", transition: "all var(--transition)", animation: `fadeInUp 0.8s ease-out ${0.2 + (i % 3) * 0.15}s backwards` }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(240,165,0,0.4)"; (e.currentTarget as HTMLElement).style.transform = "translateY(-6px)"; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLElement).style.transform = ""; }}>
-                <div style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", marginBottom: 6 }}>{c.name}</div>
-                <div style={{ color: "var(--muted)", fontSize: "0.8rem", fontFamily: "var(--font-mono)", letterSpacing: "0.1em", textTransform: "uppercase" }}>{c.type}</div>
-              </div>
-            ))}
+      <section style={{ background: "var(--dark)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", position: "relative", overflow: "hidden", padding: "80px 0" }}>
+        <div style={{ position: "relative", zIndex: 1 }}>
+          <div className="container" style={{ marginBottom: 50 }}>
+            <div className="section-label reveal">Our Clients</div>
+            <h2 className="reveal">Brands We've Worked With</h2>
+          </div>
+
+          {/* Marquee Container */}
+          <div style={{ position: "relative", overflow: "hidden" }}>
+            <div
+              style={{
+                display: "flex",
+                gap: 32,
+                animation: "marquee 80s linear infinite",
+                width: "max-content",
+              }}
+            >
+              {/* First set of logos */}
+              {clients.map((brand, i) => (
+                <div
+                  key={`first-${i}`}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "20px",
+                    minWidth: "160px",
+                    minHeight: "140px",
+                    background: "var(--card)",
+                    border: "1px solid var(--border)",
+                    borderRadius: "var(--radius)",
+                    transition: "all 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+                    cursor: "pointer",
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(240,165,0,0.4)";
+                    (e.currentTarget as HTMLElement).style.transform = "translateY(-6px)";
+                    (e.currentTarget as HTMLElement).style.boxShadow = "0 24px 80px rgba(0, 0, 0, 0.45)";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
+                    (e.currentTarget as HTMLElement).style.transform = "";
+                    (e.currentTarget as HTMLElement).style.boxShadow = "";
+                  }}
+                >
+                  <Image
+                    src={`/brand_logos/${brand.path}`}
+                    alt={brand.name}
+                    width={140}
+                    height={100}
+                    style={{
+                      maxWidth: "100%",
+                      height: "auto",
+                      maxHeight: "100px",
+                      objectFit: "contain",
+                      transition: "filter 0.35s ease",
+                    }}
+                    onMouseEnter={(e) => {
+                      (e.target as HTMLImageElement).style.filter = "brightness(1.15)";
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.target as HTMLImageElement).style.filter = "brightness(1)";
+                    }}
+                  />
+                </div>
+              ))}
+
+              {/* Duplicate set for seamless loop */}
+              {clients.map((brand, i) => (
+                <div
+                  key={`second-${i}`}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "20px",
+                    minWidth: "160px",
+                    minHeight: "140px",
+                    background: "var(--card)",
+                    border: "1px solid var(--border)",
+                    borderRadius: "var(--radius)",
+                    transition: "all 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+                    cursor: "pointer",
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(240,165,0,0.4)";
+                    (e.currentTarget as HTMLElement).style.transform = "translateY(-6px)";
+                    (e.currentTarget as HTMLElement).style.boxShadow = "0 24px 80px rgba(0, 0, 0, 0.45)";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
+                    (e.currentTarget as HTMLElement).style.transform = "";
+                    (e.currentTarget as HTMLElement).style.boxShadow = "";
+                  }}
+                >
+                  <Image
+                    src={`/brand_logos/${brand.path}`}
+                    alt={brand.name}
+                    width={140}
+                    height={100}
+                    style={{
+                      maxWidth: "100%",
+                      height: "auto",
+                      maxHeight: "100px",
+                      objectFit: "contain",
+                      transition: "filter 0.35s ease",
+                    }}
+                    onMouseEnter={(e) => {
+                      (e.target as HTMLImageElement).style.filter = "brightness(1.15)";
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.target as HTMLImageElement).style.filter = "brightness(1)";
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

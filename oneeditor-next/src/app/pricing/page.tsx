@@ -12,7 +12,7 @@ const plans = [
 const addons = [
   { name: "Reel / Short Edit", desc: "Up to 60 sec · Colour grade + captions", price: "₹1,000" },
   { name: "Long-form Video Edit", desc: "Full edit + SFX · High-quality storytelling", price: "₹4,000" },
-  { name: "5-Page Custom Website", desc: "Mobile-first · SEO-ready · Hand-coded", price: "₹22,999" },
+  { name: "5-Page Custom Website", desc: "Mobile-first · SEO-ready · Hand-coded", price: "₹8000-10000" },
   { name: "SEO Audit", desc: "Full site analysis + action plan report", price: "₹3,999" },
 ];
 
